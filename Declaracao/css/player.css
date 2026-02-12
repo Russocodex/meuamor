@@ -1,0 +1,145 @@
+/* =========================================================
+   player.css
+   Player global fixo + Drawer de playlist
+   ========================================================= */
+
+#music-player{
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  z-index: 40; /* acima dos corações e do conteúdo */
+  pointer-events: none; /* só o conteúdo do player recebe clique */
+  display: flex;
+  justify-content: center;
+  padding: 0 12px;
+}
+
+#music-player > *{
+  pointer-events: auto;
+}
+
+#music-player .card{
+  border-radius: 20px;
+}
+
+/* Deixa o slider bonito sem precisar de libs */
+#music-player input[type="range"]{
+  accent-color: rgba(255, 79, 182, 0.95);
+}
+
+/* Drawer (playlist) */
+#playlist-drawer{
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 18px;
+}
+
+#playlist-drawer.open{
+  display: grid;
+  place-items: center;
+}
+
+#playlist-panel{
+  width: min(760px, 100%);
+  max-height: min(78vh, 720px);
+  overflow: auto;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(20,20,39,.92);
+  box-shadow: 0 18px 50px rgba(0,0,0,.55);
+}
+
+#playlist-panel .panel-head{
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+  background: rgba(20,20,39,.96);
+}
+
+#playlist-panel .panel-title{
+  display: grid;
+  gap: 2px;
+  line-height: 1.1;
+}
+
+#playlist-panel .panel-title b{
+  font-size: 1.05rem;
+}
+
+#playlist-panel .panel-title small{
+  color: rgba(255,255,255,.65);
+}
+
+#playlist-panel .panel-body{
+  padding: 14px 16px 18px;
+}
+
+.track-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+
+.track-row:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.18);
+}
+
+.track-row .left{
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.track-row .left b{
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-row .left small{
+  color: rgba(255,255,255,.66);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-row .right{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.track-row.is-playing{
+  border-color: rgba(255,79,182,.45);
+  box-shadow: 0 0 0 4px rgba(255,79,182,.12);
+  background: rgba(255,79,182,.10);
+}
+
+/* Mobile: player mais compacto */
+@media (max-width: 520px){
+  #music-player{
+    bottom: 10px;
+  }
+}

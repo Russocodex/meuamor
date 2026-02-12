@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nosso Cantinho 💞 — Login</title>
+
+  <!-- CSS (como está dentro de /pages, precisa subir um nível) -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/hearts.css" />
+  <link rel="stylesheet" href="../css/player.css" />
+
+  <!-- (Opcional) Google Fonts: romântico + legível -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Pequenos ajustes só do login (fica aqui pra você não criar outro css agora) */
+    body { font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+    .login-wrap{
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 0;
+    }
+
+    .login-card{
+      width: min(980px, calc(100% - 32px));
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .side{
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.06));
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .side::after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,79,182,.28), transparent 55%),
+                  radial-gradient(circle at 70% 60%, rgba(155,125,255,.22), transparent 55%),
+                  radial-gradient(circle at 50% 90%, rgba(125,227,255,.10), transparent 55%);
+      filter: blur(18px);
+      opacity: .85;
+    }
+
+    .side > * { position: relative; z-index: 1; }
+
+    .love-title{
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(42px, 6vw, 62px);
+      margin: 0 0 6px;
+      letter-spacing: .5px;
+    }
+
+    .love-sub{
+      margin: 0;
+      color: rgba(255,255,255,.78);
+      max-width: 42ch;
+    }
+
+    .mini-kpis{
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+    .mini-kpi{
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mini-kpi strong{ font-size: 1rem; }
+    .mini-kpi span{ color: rgba(255,255,255,.68); font-size: .92rem; }
+
+    .form{
+      padding: 22px;
+    }
+
+    .profiles{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .profile-btn{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      cursor: pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select: none;
+    }
+    .profile-btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.18);
+    }
+    .profile-btn.active{
+      border-color: rgba(255,79,182,.55);
+      box-shadow: 0 0 0 4px rgba(255,79,182,.12);
+      background: rgba(255,79,182,.10);
+    }
+    .avatar{
+      width: 40px;
+      height: 40px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,79,182,.9), rgba(155,125,255,.9));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .profile-meta{
+      display: grid;
+      line-height: 1.15;
+    }
+    .profile-meta b{ font-size: .98rem; }
+    .profile-meta small{ color: rgba(255,255,255,.68); }
+
+    .error{
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,45,125,.28);
+      background: rgba(255,45,125,.12);
+      color: rgba(255,255,255,.88);
+      display: none;
+    }
+    .error.show{ display: block; }
+
+    .hint{
+      margin-top: 12px;
+      color: rgba(255,255,255,.62);
+      font-size: .92rem;
+    }
+
+    @media (max-width: 900px){
+      .login-card{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Chuva de corações (hearts.js vai cuidar de inserir/animar) -->
+  <div id="hearts-layer" aria-hidden="true"></div>
+
+  <main class="login-wrap">
+    <section class="login-card">
+      <!-- Lado romântico -->
+      <div class="side">
+        <h1 class="love-title">Nosso cantinho</h1>
+        <p class="love-sub">
+          Um lugar só nosso, pra guardar cartas, momentos e músicas.
+          <span class="gradient-text"><b>Bem-vinda, meu amor 💖</b></span>
+        </p>
+
+        <div class="quote" style="margin-top:18px;">
+  <b>Pra você, meu amor 💖</b>
+  <p class="p mt8" style="margin:0; line-height:1.7;">
+    Esse cantinho foi feito só pra nós dois.<br><br>
+
+    Aqui eu vou guardar palavras que talvez eu não consiga
+    dizer olhando nos seus olhos…<br><br>
+
+    Momentos que me fizeram sorrir quando pensei em você.<br><br>
+
+    E músicas que sempre vão me lembrar do som do seu riso. 🎶✨
+  </p>
+</div>
+
+
+        <p class="hint">
+          Dica: escolha um perfil e digite a senha do nosso amor. ✨
+        </p>
+      </div>
+
+      <!-- Formulário -->
+      <div class="card form">
+        <div class="meta">
+          <span class="badge">🔐 Login</span>
+          <span class="badge" id="roleBadge">Visitante</span>
+        </div>
+
+        <h2 class="h2 mt12">Entrar</h2>
+        <p class="p">Escolha o perfil e coloque a senha.</p>
+
+        <!-- Perfis (atalho) -->
+        <div class="profiles" role="group" aria-label="Perfis de login">
+          <div class="profile-btn" id="pickJoao" tabindex="0" role="button" aria-pressed="false">
+            <div class="avatar">J</div>
+            <div class="profile-meta">
+              <b>JoaoVictor</b>
+              <small>Editor</small>
+            </div>
+          </div>
+
+          <div class="profile-btn" id="pickAlexya" tabindex="0" role="button" aria-pressed="false">
+            <div class="avatar">A</div>
+            <div class="profile-meta">
+              <b>Alexya</b>
+              <small>Leitora</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="grid" style="gap: 12px;">
+            <div class="field">
+              <label class="label" for="username">Usuário</label>
+              <input class="input" id="username" name="username" placeholder="Ex: Usuario" required />
+            </div>
+
+            <div class="field">
+              <label class="label" for="password">Senha</label>
+              <input class="input" id="password" name="password" type="password" placeholder="Senha" required />
+              <div class="help">💡 Dica: <b>Uma data especial</b></div>
+            </div>
+
+            <button class="btn primary" type="submit" id="loginBtn">
+              Entrar 💞
+            </button>
+          </div>
+
+          <div class="error" id="errorBox">
+            Usuário ou senha incorretos.
+          </div>
+        </form>
+
+        <p class="hint">
+          Depois de entrar, você vai poder ver <b>Cartas</b>, <b>Momentos</b> e ouvir nossa <b>Trilha Sonora</b>. 🎧
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- JS (como está dentro de /pages, precisa subir um nível) -->
+  <script src="../js/hearts.js"></script>
+  <script src="../js/player.js"></script>
+  <script src="../js/auth.js"></script>
+
+  <!-- Script pequeno só pra UX do login (selecionar perfil) -->
+  <script>
+    (function () {
+      const pickJoao = document.getElementById("pickJoao");
+      const pickAlexya = document.getElementById("pickAlexya");
+      const username = document.getElementById("username");
+      const roleBadge = document.getElementById("roleBadge");
+
+      function setActive(which) {
+        const isJoao = which === "joao";
+        pickJoao.classList.toggle("active", isJoao);
+        pickAlexya.classList.toggle("active", !isJoao);
+
+        pickJoao.setAttribute("aria-pressed", String(isJoao));
+        pickAlexya.setAttribute("aria-pressed", String(!isJoao));
+
+        username.value = isJoao ? "JoaoVictor" : "Alexya";
+        roleBadge.textContent = isJoao ? "👑 Editor" : "💖 Leitora";
+        document.getElementById("password").focus();
+      }
+
+      pickJoao.addEventListener("click", () => setActive("joao"));
+      pickAlexya.addEventListener("click", () => setActive("alexya"));
+
+      // Acessibilidade: enter/space
+      [pickJoao, pickAlexya].forEach(el => {
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            el.click();
+          }
+        });
+      });
+
+      // Default: Alexya (porque é a página que ela vai abrir)
+      setActive("alexya");
+    })();
+  </script>
+</body>
+</html>

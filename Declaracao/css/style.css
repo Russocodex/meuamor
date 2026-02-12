@@ -1,0 +1,490 @@
+/* =========================================================
+   KSX Love Site - style.css
+   Base visual romântico (global)
+   ========================================================= */
+
+/* ---- Reset básico ---- */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; }
+img { max-width: 100%; display: block; }
+button, input, textarea { font: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* ---- Tema ---- */
+:root{
+  /* Paleta romântica */
+  --bg-0: #0b0b14;          /* fundo bem escuro */
+  --bg-1: #141427;          /* fundo secundário */
+  --card: rgba(255,255,255,.08);
+  --card-strong: rgba(255,255,255,.12);
+  --stroke: rgba(255,255,255,.14);
+
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.72);
+
+  --pink: #ff4fb6;
+  --rose: #ff2d7d;
+  --violet: #9b7dff;
+  --aqua: #7de3ff;
+
+  --shadow: 0 18px 50px rgba(0,0,0,.45);
+  --radius: 18px;
+
+  --container: 1100px;
+}
+
+/* ---- Fundo romântico ---- */
+body{
+  color: var(--text);
+  background:
+    radial-gradient(900px 600px at 15% 10%, rgba(255,79,182,.18), transparent 55%),
+    radial-gradient(700px 500px at 85% 20%, rgba(155,125,255,.18), transparent 55%),
+    radial-gradient(700px 500px at 60% 90%, rgba(125,227,255,.10), transparent 55%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-1));
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* (opcional) leve textura de estrelas */
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .45;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,.20) 40%, transparent 41%),
+    radial-gradient(1px 1px at 180px 120px, rgba(255,255,255,.14) 40%, transparent 41%),
+    radial-gradient(1px 1px at 60px 220px, rgba(255,255,255,.10) 40%, transparent 41%),
+    radial-gradient(2px 2px at 320px 260px, rgba(255,255,255,.12) 40%, transparent 41%),
+    radial-gradient(1px 1px at 420px 80px, rgba(255,255,255,.10) 40%, transparent 41%);
+  background-size: 520px 320px;
+  filter: blur(.2px);
+}
+
+/* =========================================================
+   Layout helpers
+   ========================================================= */
+.container{
+  width: min(var(--container), calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.section{
+  padding: 44px 0;
+}
+
+.grid{
+  display: grid;
+  gap: 18px;
+}
+
+/* =========================================================
+   Tipografia
+   ========================================================= */
+.h1{
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.08;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.h2{
+  font-size: clamp(20px, 2.6vw, 28px);
+  margin: 0 0 12px;
+}
+
+.p{
+  margin: 0;
+  color: var(--muted);
+}
+
+.lead{
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+/* Texto com “brilho” */
+.gradient-text{
+  background: linear-gradient(90deg, var(--pink), var(--violet), var(--aqua));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================================
+   Cards / Painéis
+   ========================================================= */
+.card{
+  background: linear-gradient(180deg, var(--card), rgba(255,255,255,.06));
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.card.pad{
+  padding: 18px;
+}
+
+.card.soft{
+  box-shadow: 0 12px 30px rgba(0,0,0,.32);
+}
+
+.hr{
+  height: 1px;
+  background: rgba(255,255,255,.10);
+  margin: 14px 0;
+  border: 0;
+}
+
+/* =========================================================
+   Botões
+   ========================================================= */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.08);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease, box-shadow .12s ease;
+  user-select: none;
+}
+
+.btn:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.11);
+  border-color: rgba(255,255,255,.22);
+}
+
+.btn:active{
+  transform: translateY(0px) scale(.99);
+}
+
+.btn.primary{
+  background: linear-gradient(90deg, rgba(255,79,182,.9), rgba(155,125,255,.9));
+  border-color: rgba(255,255,255,.22);
+  box-shadow: 0 12px 30px rgba(255,79,182,.18);
+}
+
+.btn.primary:hover{
+  box-shadow: 0 16px 40px rgba(155,125,255,.20);
+}
+
+.btn.ghost{
+  background: transparent;
+  border-color: rgba(255,255,255,.16);
+}
+
+.btn.danger{
+  background: rgba(255,45,125,.16);
+  border-color: rgba(255,45,125,.28);
+}
+
+/* Botão pequeno */
+.btn.sm{
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: .92rem;
+}
+
+/* =========================================================
+   Inputs / Forms
+   ========================================================= */
+.field{
+  display: grid;
+  gap: 8px;
+}
+
+.label{
+  font-size: .92rem;
+  color: rgba(255,255,255,.78);
+}
+
+.input, .textarea, .select{
+  width: 100%;
+  background: rgba(0,0,0,.25);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 14px;
+  padding: 12px 12px;
+  color: var(--text);
+  outline: none;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+
+.textarea{
+  min-height: 140px;
+  resize: vertical;
+}
+
+.input:focus, .textarea:focus, .select:focus{
+  border-color: rgba(125,227,255,.45);
+  box-shadow: 0 0 0 4px rgba(125,227,255,.10);
+}
+
+.help{
+  color: rgba(255,255,255,.62);
+  font-size: .9rem;
+}
+
+/* =========================================================
+   Header / Nav
+   ========================================================= */
+.header{
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(10,10,18,.55);
+  border-bottom: 1px solid rgba(255,255,255,.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.header-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge{
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255,79,182,.9), rgba(155,125,255,.9));
+  box-shadow: 0 12px 26px rgba(255,79,182,.18);
+}
+
+.brand-title{
+  display: grid;
+  line-height: 1.1;
+}
+
+.brand-title strong{ font-size: 1rem; }
+.brand-title span{ font-size: .88rem; color: var(--muted); }
+
+.nav{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav a{
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  color: rgba(255,255,255,.82);
+  transition: background .12s ease, border-color .12s ease;
+}
+
+.nav a:hover{
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.10);
+}
+
+.badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.86);
+  font-size: .9rem;
+}
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero{
+  padding: 34px 0 18px;
+}
+
+.hero-wrap{
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.hero-card{
+  padding: 22px;
+}
+
+.hero-actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.kpi{
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+}
+
+.kpi .num{
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.kpi .lbl{
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* =========================================================
+   Listas (Cartas / Momentos)
+   ========================================================= */
+.list{
+  display: grid;
+  gap: 12px;
+}
+
+.item{
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+
+.item:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.18);
+}
+
+.meta{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: rgba(255,255,255,.68);
+  font-size: .88rem;
+}
+
+.title{
+  margin: 6px 0 8px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* “Quote” romântico */
+.quote{
+  position: relative;
+  padding: 18px 18px 18px 18px;
+  border-left: 3px solid rgba(255,79,182,.6);
+  background: rgba(255,255,255,.05);
+  border-radius: 14px;
+}
+
+.quote::before{
+  content: "“";
+  position: absolute;
+  top: -12px;
+  left: 12px;
+  font-size: 46px;
+  color: rgba(255,79,182,.35);
+}
+
+/* =========================================================
+   Modal (para criar carta / momento)
+   ========================================================= */
+.modal{
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0,0,0,.55);
+  z-index: 50;
+}
+
+.modal.open{ display: grid; }
+
+.modal-panel{
+  width: min(720px, 100%);
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(20,20,39,.92);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.modal-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.footer{
+  padding: 26px 0;
+  color: rgba(255,255,255,.62);
+  font-size: .92rem;
+}
+
+.footer-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(255,255,255,.10);
+  padding-top: 16px;
+}
+
+/* =========================================================
+   Utilitários
+   ========================================================= */
+.hidden{ display: none !important; }
+.center{ text-align: center; }
+.right{ text-align: right; }
+.m0{ margin: 0; }
+.mt8{ margin-top: 8px; }
+.mt12{ margin-top: 12px; }
+.mt16{ margin-top: 16px; }
+.mt24{ margin-top: 24px; }
+.gap10{ gap: 10px; }
+.gap14{ gap: 14px; }
+
+.glow{
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.08),
+    0 18px 50px rgba(0,0,0,.45),
+    0 0 50px rgba(255,79,182,.10);
+}
+
+/* =========================================================
+   Responsivo
+   ========================================================= */
+@media (max-width: 860px){
+  .hero-wrap{ grid-template-columns: 1fr; }
+  .header-inner{ flex-direction: column; align-items: stretch; }
+  .nav{ justify-content: space-between; }
+}

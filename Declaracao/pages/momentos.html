@@ -1,0 +1,363 @@
+<!-- ===========================
+     pages/momentos.html
+     =========================== -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nosso Cantinho ✨ — Momentos</title>
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/hearts.css" />
+  <link rel="stylesheet" href="../css/player.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    .page{ padding: 26px 0 110px; } /* espaço pro player fixo */
+
+    .top-grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap: 18px;
+      align-items:start;
+    }
+
+    .feed{
+      display:grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .moment{
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+
+    .moment:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.18);
+    }
+
+    .moment .text{
+      white-space: pre-wrap;
+      line-height: 1.6;
+      color: rgba(255,255,255,.92);
+    }
+
+    .moment .meta{
+      margin-top: 10px;
+      color: rgba(255,255,255,.65);
+      font-size: .9rem;
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.85);
+      font-size: .9rem;
+      white-space: nowrap;
+    }
+
+    .tools{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .empty{
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px dashed rgba(255,255,255,.18);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.75);
+    }
+
+    .counter{
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 8px 0 0;
+    }
+
+    .hint{
+      color: rgba(255,255,255,.65);
+      font-size: .92rem;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 980px){
+      .top-grid{ grid-template-columns: 1fr; }
+
+    }
+
+
+    /* =============================
+   REAÇÃO (BOTÃO + MENU)
+   ============================= */
+
+.react-row{
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.react-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+}
+
+.react-pill b{
+  font-weight: 700;
+  color: rgba(255,255,255,.9);
+}
+
+.react-value{
+  font-size: 1.05rem;
+}
+
+.react-btn{
+  position: relative;
+}
+
+.react-open{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  cursor: pointer;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease, box-shadow .12s ease;
+  user-select: none;
+}
+
+.react-open:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.22);
+}
+
+.react-open.active{
+  border-color: rgba(255,79,182,.55);
+  box-shadow: 0 0 0 4px rgba(255,79,182,.12);
+  background: rgba(255,79,182,.10);
+}
+
+.react-menu{
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  z-index: 20;
+  display: none;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0);
+  background:   rgba(20,20,39,.95);
+  box-shadow: 0 18px 50px rgba(0,0,0,.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  min-width: 220px;
+}
+
+.react-menu.open{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.react-emoji{
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0);
+  background: rgba(255, 255, 255, 0);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+  user-select: none;
+  font-size: 18px;
+}
+
+.react-emoji:hover{
+  transform: translateY(-1px) scale(1.05);
+  background: rgba(255, 255, 255, 0);
+  border-color: rgba(255, 255, 255, 0);
+}
+
+.react-emoji.selected{
+  border-color: rgba(255,79,182,.55);
+  background: rgba(255,79,182,.10);
+}
+
+
+
+
+
+
+  </style>
+</head>
+
+<body>
+  <div id="hearts-layer" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <div class="brand-title">
+          <strong>Nosso Cantinho</strong>
+          <span>Momentos ✨</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="home.html">Início</a>
+        <a href="cartas.html">Cartas</a>
+        <a href="momentos.html">Momentos</a>
+        <a href="#" data-logout>Sair</a>
+      </nav>
+
+      <div class="nav">
+        <span class="badge">👤 <span data-user-name></span></span>
+        <span class="badge" data-editor-only>👑 Modo Editor</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <section class="top-grid">
+        <!-- FEED -->
+        <div class="card pad">
+          <div class="meta">
+            <span class="badge">✨ Feed de Momentos</span>
+            <span class="badge" id="momentsCountBadge">0</span>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="tools">
+            <input class="input" id="searchInput" placeholder="Buscar (palavra na mensagem)..." />
+            <button class="btn sm" type="button" id="refreshBtn">↻</button>
+
+            <button class="btn sm primary" type="button" data-editor-only id="newMomentBtn">
+              + Novo Momento
+            </button>
+          </div>
+
+          <p class="hint" id="readerNote">
+            🔄 Esta página atualiza sozinha quando o João postar um momento.
+          </p>
+
+          <div class="feed" id="feed"></div>
+        </div>
+
+        <!-- LADO DIREITO -->
+        <aside class="card pad">
+          <div class="meta">
+            <span class="badge">💞 Resuminho</span>
+            <span class="badge">Ao vivo</span>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="chip">📅 Desde 07/01/2026</div>
+          <div class="counter" id="daysTogether">—</div>
+          <div class="p mt8">dias juntinhos</div>
+
+          <div class="hr"></div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL (Editor) -->
+  <div class="modal" id="momentModal" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div class="badge">💖 Novo Momento</div>
+          <div class="p mt8" style="margin:0;">Uma mensagem curta e fofa ✨</div>
+        </div>
+        <button class="btn sm" type="button" id="closeModalBtn">Fechar ✕</button>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="grid" style="gap:12px;">
+        <div class="field">
+          <label class="label" for="momentText">Mensagem</label>
+          <textarea class="textarea" id="momentText" placeholder="Ex: Hoje eu lembrei do seu sorriso e fiquei bobo..."></textarea>
+          <div class="help">Recomendado: até 240 caracteres (mas pode passar se quiser).</div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+          <button class="btn" type="button" id="saveBtn">Postar ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Player global -->
+  <div id="music-player" aria-label="Player de música">
+    <div class="card pad" style="width:min(520px, calc(100% - 24px)); margin: 0 auto;">
+      <div class="meta">
+        <span class="badge">🎧 Player</span>
+        <span class="badge" id="nowPlaying">—</span>
+      </div>
+      <div class="mt12" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button class="btn sm" type="button" id="prevTrack">⏮</button>
+        <button class="btn sm primary" type="button" id="toggleTrack">▶️</button>
+        <button class="btn sm" type="button" id="nextTrack">⏭</button>
+        <input id="volume" type="range" min="0" max="1" step="0.01" style="flex:1; min-width:140px;">
+        <button class="btn sm" type="button" id="drawerBtn">🎶 Playlist</button>
+      </div>
+      <audio id="audio"></audio>
+    </div>
+  </div>
+
+  <script src="../js/hearts.js"></script>
+  <script src="../js/player.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/momentos.js"></script>
+
+  <script>
+    // contador juntos desde 07/01/2026 (igual ao home)
+    (function daysCounter() {
+      const start = new Date(2026, 0, 7);
+      const now = new Date();
+      const diff = now.getTime() - start.getTime();
+      const days = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+      document.getElementById("daysTogether").textContent = String(days);
+    })();
+  </script>
+</body>
+</html>

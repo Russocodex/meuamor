@@ -1,0 +1,53 @@
+/* =========================================================
+   hearts.css
+   Chuva de corações global (leve e romântica)
+   ========================================================= */
+
+#hearts-layer{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;              /* fica por cima do fundo e atrás do conteúdo */
+  overflow: hidden;
+}
+
+/* coração */
+.heart{
+  position: absolute;
+  top: -8vh;
+  left: 0;
+  font-size: 16px;
+  opacity: .65;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.25));
+  will-change: transform, opacity;
+  animation-name: heart-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+
+/* variações pra não ficar tudo igual */
+.heart.is-small{ font-size: 12px; opacity: .55; }
+.heart.is-big{ font-size: 22px; opacity: .70; }
+.heart.is-soft{ opacity: .40; }
+.heart.is-strong{ opacity: .80; }
+
+/* respeita acessibilidade: reduz animação */
+@media (prefers-reduced-motion: reduce){
+  .heart{
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+/* animação principal */
+@keyframes heart-fall{
+  0%{
+    transform: translate3d(var(--x, 0px), -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10%{ opacity: var(--op, .65); }
+  100%{
+    transform: translate3d(calc(var(--x, 0px) + var(--drift, 0px)), 110vh, 0) rotate(var(--rot, 220deg));
+    opacity: 0;
+  }
+}

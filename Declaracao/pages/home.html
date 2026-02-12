@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nosso Cantinho 💞 — Home</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/hearts.css" />
+  <link rel="stylesheet" href="../css/player.css" />
+
+  <!-- Fonts (opcional, mas deixa lindo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+    /* Card destaque */
+    .highlight-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.85);
+      font-size: .9rem;
+      white-space: nowrap;
+    }
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Playlist */
+    .track{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .track-left{
+      display:grid;
+      gap: 2px;
+    }
+    .track-left b{ font-weight: 700; }
+    .track-left small{ color: rgba(255,255,255,.65); }
+
+    /* Surpresa */
+    .lock{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .lock-icon{
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display:grid;
+      place-items:center;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      font-size: 20px;
+    }
+
+    @media (max-width: 900px){
+      .highlight-grid{ grid-template-columns: 1fr; }
+      .two-col{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Efeito global -->
+  <div id="hearts-layer" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <div class="brand-title">
+          <strong>Nosso Cantinho</strong>
+          <span>JoaoVictor 💞 Alexya</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="home.html">Início</a>
+        <a href="cartas.html">Cartas</a>
+        <a href="momentos.html">Momentos</a>
+        <a href="#" data-logout>Sair</a>
+      </nav>
+
+      <div class="nav">
+        <span class="badge">👤 <span data-user-name></span></span>
+        <span class="badge" data-editor-only>👑 Modo Editor</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div class="card hero-card glow">
+        <h1 class="h1">
+          <span class="gradient-text">Tudo que eu sinto por você</span><br/>
+          eu guardo aqui. 💖
+        </h1>
+        <p class="lead">
+          Cartas, momentos e músicas… um pedacinho do nosso amor sempre acessível.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="cartas.html">Ler Cartas 💌</a>
+          <a class="btn" href="momentos.html">Ver Momentos ✨</a>
+
+          <!-- Atalhos do editor -->
+          <button class="btn ghost" type="button" data-editor-only id="goEditorCartas">
+            + Nova Carta
+          </button>
+          <button class="btn ghost" type="button" data-editor-only id="goEditorMomentos">
+            + Novo Momento
+          </button>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="two-col">
+          <div class="quote">
+            <b>Mensagem do dia</b>
+            <p class="p mt8" id="dailyLine">
+              “Você é o meu lugar favorito no mundo.”
+            </p>
+          </div>
+
+          <div class="kpi card soft">
+            <div class="pill">📅 Desde 07/01/2026</div>
+            <div class="num" id="daysTogether">—</div>
+            <div class="lbl">dias juntinhos 💞</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pad">
+        <div class="meta">
+          <span class="badge">🌸 Destaques</span>
+          <span class="badge">Atualiza sozinho</span>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="list">
+          <div class="item" id="lastLetterCard">
+            <div class="meta">
+              <span class="pill">💌 Última carta</span>
+              <span id="lastLetterDate">—</span>
+            </div>
+            <div class="title" id="lastLetterTitle">Nenhuma carta ainda</div>
+            <p class="p" id="lastLetterPreview">Quando você publicar a primeira, ela aparece aqui.</p>
+            <div class="mt12">
+              <a class="btn sm" href="cartas.html">Abrir cartas</a>
+            </div>
+          </div>
+
+          <div class="item" id="lastMomentsCard">
+            <div class="meta">
+              <span class="pill">✨ Últimos momentos</span>
+              <span id="momentsCount">0</span>
+            </div>
+            <div class="title">Um resumo fofo…</div>
+            <div class="p" id="momentsPreview">Poste um momento e ele aparece aqui ✨</div>
+            <div class="mt12">
+              <a class="btn sm" href="momentos.html">Abrir momentos</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Playlist + Surpresa -->
+  <section class="section">
+    <div class="container">
+      <div class="highlight-grid">
+        <!-- Playlist -->
+        <div class="card pad">
+          <div class="meta">
+            <span class="badge">🎶 Nossa Trilha Sonora</span>
+            <span class="badge" id="playlistCount">0 músicas</span>
+          </div>
+
+          <p class="p mt12">
+            Uma playlist só nossa pra tocar enquanto você lê as cartas. 🎧
+          </p>
+
+          <div class="hr"></div>
+
+          <div class="list" id="playlistList">
+            <!-- preenchido via JS -->
+            <div class="item">
+              <div class="track">
+                <div class="track-left">
+                  <b>Nenhuma música cadastrada</b>
+                  <small>Adicione músicas em /assets/music e registre em musicas.json (ou via player.js)</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt16" style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn primary" type="button" id="openPlaylist">Abrir Playlist 🎶</button>
+            <button class="btn" type="button" id="playPauseBtn">Play / Pause ▶️</button>
+
+            <!-- Só editor -->
+            <button class="btn ghost" type="button" data-editor-only id="addMusicBtn">
+              + Adicionar música
+            </button>
+          </div>
+
+          <p class="help mt12">
+            Dica: o navegador pode bloquear autoplay. É só clicar uma vez em “Play” que depois fica de boa.
+          </p>
+        </div>
+
+        <!-- Surpresa -->
+        <div class="card pad">
+          <div class="meta">
+            <span class="badge">🎁 Surpresa</span>
+            <span class="badge" id="surpriseState">🔒 Trancada</span>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="item">
+            <div class="lock">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div class="lock-icon" id="lockIcon" aria-hidden="true">🔒</div>
+                <div>
+                  <div class="title" style="margin:0;">Uma surpresa pra você…</div>
+                  <p class="p" id="surpriseText" style="margin-top:6px;">
+                    Ainda não está liberada. Em breve eu abro. 💖
+                  </p>
+                </div>
+              </div>
+
+              <button class="btn sm" type="button" id="openSurpriseBtn" disabled>
+                Abrir
+              </button>
+            </div>
+          </div>
+
+          <div class="mt16" style="display:flex; gap:10px; flex-wrap:wrap;">
+            <!-- Só editor: liberar surpresa -->
+            <button class="btn primary" type="button" data-editor-only id="unlockSurpriseBtn">
+              Liberar Surpresa 🔓
+            </button>
+            <button class="btn danger" type="button" data-editor-only id="lockSurpriseBtn">
+              Trancar 🔒
+            </button>
+          </div>
+
+          <div class="mt16 quote" id="surpriseContent" style="display:none;">
+            <b>Surpresa liberada ✨</b>
+            <p class="p mt8">
+              Aqui você pode colocar um texto especial, uma foto, um vídeo, ou uma carta fixa só pra essa data.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>Feito com amor por <b>JoaoVictor</b> 💞</div>
+      <div class="badge">🌧️ Corações caindo em todo lugar</div>
+    </div>
+  </footer>
+
+  <!-- Player global (UI do player em player.css / player.js) -->
+  <div id="music-player" aria-label="Player de música">
+    <!-- player.js pode renderizar aqui; deixo um fallback simples -->
+    <div class="card pad" style="width:min(520px, calc(100% - 24px)); margin: 0 auto;">
+      <div class="meta">
+        <span class="badge">🎧 Player</span>
+        <span class="badge" id="nowPlaying">—</span>
+      </div>
+      <div class="mt12" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button class="btn sm" type="button" id="prevTrack">⏮</button>
+        <button class="btn sm primary" type="button" id="toggleTrack">▶️</button>
+        <button class="btn sm" type="button" id="nextTrack">⏭</button>
+        <input id="volume" type="range" min="0" max="1" step="0.01" style="flex:1; min-width:140px;">
+        <button class="btn sm" type="button" id="drawerBtn">🎶 Playlist</button>
+      </div>
+      <audio id="audio"></audio>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/hearts.js"></script>
+  <script src="../js/player.js"></script>
+  <script src="../js/auth.js"></script>
+
+  <script>
+    // ====== Contador de dias desde 07/01/2026 ======
+    (function daysCounter() {
+      const start = new Date(2026, 0, 7); // mês 0 = janeiro
+      const now = new Date();
+      const diff = now.getTime() - start.getTime();
+      const days = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+      document.getElementById("daysTogether").textContent = String(days);
+    })();
+
+    // ====== Frase do dia (pode trocar depois) ======
+    (function dailyLine(){
+      const lines = [
+        "“Você é o meu lugar favorito no mundo.”",
+        "“Meu coração sorri quando penso em você.”",
+        "“Eu te escolheria de novo, mil vezes.”",
+        "“Com você, tudo fica mais leve.”",
+        "“Você é minha paz e minha bagunça favorita.”"
+      ];
+      const idx = new Date().getDate() % lines.length;
+      document.getElementById("dailyLine").textContent = lines[idx];
+    })();
+
+    // ====== Surpresa (controlada por localStorage) ======
+    (function surprise(){
+      const key = "love_site_surprise_unlocked_v1";
+      const unlocked = localStorage.getItem(key) === "true";
+
+      const state = document.getElementById("surpriseState");
+      const icon = document.getElementById("lockIcon");
+      const text = document.getElementById("surpriseText");
+      const openBtn = document.getElementById("openSurpriseBtn");
+      const content = document.getElementById("surpriseContent");
+
+      function render() {
+        const isUnlocked = localStorage.getItem(key) === "true";
+        state.textContent = isUnlocked ? "🔓 Liberada" : "🔒 Trancada";
+        icon.textContent = isUnlocked ? "🔓" : "🔒";
+        text.textContent = isUnlocked
+          ? "Agora você pode abrir… feito com carinho. 💖"
+          : "Ainda não está liberada. Em breve eu abro. 💖";
+        openBtn.disabled = !isUnlocked;
+        content.style.display = "none";
+      }
+
+      render();
+
+      document.getElementById("openSurpriseBtn").addEventListener("click", () => {
+        content.style.display = "block";
+      });
+
+      const unlockBtn = document.getElementById("unlockSurpriseBtn");
+      const lockBtn = document.getElementById("lockSurpriseBtn");
+
+      if (unlockBtn) unlockBtn.addEventListener("click", () => {
+        localStorage.setItem(key, "true");
+        render();
+      });
+
+      if (lockBtn) lockBtn.addEventListener("click", () => {
+        localStorage.setItem(key, "false");
+        render();
+      });
+    })();
+
+    // ====== Atalhos editor (leva pra páginas e abre modal depois, quando existir) ======
+    document.getElementById("goEditorCartas")?.addEventListener("click", () => {
+      window.location.href = "cartas.html#new";
+    });
+    document.getElementById("goEditorMomentos")?.addEventListener("click", () => {
+      window.location.href = "momentos.html#new";
+    });
+
+    // ====== Destaques: pega do localStorage (cartas/momentos) ======
+    (function highlights(){
+      const lettersKey = "love_site_letters_v1";
+      const momentsKey = "love_site_moments_v1";
+
+      function safeParse(key){
+        try { return JSON.parse(localStorage.getItem(key) || "[]"); }
+        catch { return []; }
+      }
+
+      function render(){
+        const letters = safeParse(lettersKey).filter(x => x && x.published !== false);
+        const moments = safeParse(momentsKey);
+
+        // Última carta
+        const last = letters.sort((a,b)=> (b.createdAt||0)-(a.createdAt||0))[0];
+        const t = document.getElementById("lastLetterTitle");
+        const d = document.getElementById("lastLetterDate");
+        const p = document.getElementById("lastLetterPreview");
+
+        if (last){
+          t.textContent = last.title || "Sem título";
+          const date = new Date(last.createdAt || Date.now());
+          d.textContent = date.toLocaleDateString("pt-BR");
+          const prev = (last.content || "").trim().slice(0, 130);
+          p.textContent = prev ? (prev + (last.content.length > 130 ? "…" : "")) : "—";
+        }
+
+        // Últimos momentos
+        const momentsCount = document.getElementById("momentsCount");
+        const momentsPreview = document.getElementById("momentsPreview");
+        momentsCount.textContent = String(moments.length);
+
+        const last3 = moments
+          .sort((a,b)=> (b.createdAt||0)-(a.createdAt||0))
+          .slice(0, 3);
+
+        if (last3.length){
+          momentsPreview.innerHTML = last3
+            .map(m => `• ${escapeHtml(m.message || "").slice(0, 80)}`)
+            .join("<br>");
+        }
+      }
+
+      function escapeHtml(str){
+        return str
+          .replaceAll("&","&amp;")
+          .replaceAll("<","&lt;")
+          .replaceAll(">","&gt;")
+          .replaceAll('"',"&quot;")
+          .replaceAll("'","&#039;");
+      }
+
+      render();
+      // Atualiza sozinho
+      setInterval(render, 5000);
+    })();
+
+    // ====== Playlist (placeholder simples - player.js vai assumir depois) ======
+    (function playlistUI(){
+      const listEl = document.getElementById("playlistList");
+      const countEl = document.getElementById("playlistCount");
+
+      // Se o player.js expor algo tipo window.Player.getPlaylist(), usamos.
+      function getPlaylist(){
+        if (window.Player && typeof window.Player.getPlaylist === "function") {
+          return window.Player.getPlaylist();
+        }
+        // fallback: tente achar no localStorage
+        try { return JSON.parse(localStorage.getItem("love_site_playlist_v1") || "[]"); }
+        catch { return []; }
+      }
+
+      function render(){
+        const pl = getPlaylist();
+        countEl.textContent = `${pl.length} músicas`;
+
+        if (!pl.length){
+          listEl.innerHTML = `
+            <div class="item">
+              <div class="track">
+                <div class="track-left">
+                  <b>Nenhuma música cadastrada</b>
+                  <small>Quando você adicionar, aparece aqui 🎶</small>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = pl.slice(0, 5).map((t, i) => `
+          <div class="item">
+            <div class="track">
+              <div class="track-left">
+                <b>${escapeHtml(t.title || ("Música " + (i+1)))}</b>
+                <small>${escapeHtml(t.artist || "Nossa playlist 💞")}</small>
+              </div>
+              <button class="btn sm" type="button" onclick="(window.Player && Player.playIndex) ? Player.playIndex(${t.order ?? i}) : null">▶️</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function escapeHtml(str){
+        return String(str)
+          .replaceAll("&","&amp;")
+          .replaceAll("<","&lt;")
+          .replaceAll(">","&gt;")
+          .replaceAll('"',"&quot;")
+          .replaceAll("'","&#039;");
+      }
+
+      render();
+      setInterval(render, 5000);
+
+      document.getElementById("playPauseBtn").addEventListener("click", () => {
+        if (window.Player && typeof window.Player.toggle === "function") Player.toggle();
+      });
+
+      document.getElementById("openPlaylist").addEventListener("click", () => {
+        if (window.Player && typeof window.Player.openDrawer === "function") Player.openDrawer();
+      });
+
+      document.getElementById("addMusicBtn")?.addEventListener("click", () => {
+        alert("Em breve: painel pra adicionar música. Por enquanto, você pode cadastrar via player.js/localStorage.");
+      });
+    })();
+  </script>
+</body>
+</html>
